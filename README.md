@@ -6,6 +6,8 @@ A page lists deadlines, each with a link to where it came from and a note when t
 plan, say how many hours a day you can work, and it tells you which one you will miss first. You can click, or ask the
 assistant. Both use the same rules, so they cannot disagree.
 
+**Live: https://anant-x.github.io/time-left/**
+
 Built for Cognizant's Open Agentic Web Challenge with Claude Code.
 
 ## Run it
