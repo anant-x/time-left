@@ -15,7 +15,7 @@ jobs:
       - run: npm test
       - run: npm run check
   publish:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && !github.event.repository.private
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 10
