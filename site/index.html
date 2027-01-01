@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time Left: hackathon deadlines in your own time</title>
+  <meta name="description" content="Hackathon deadlines in your own time zone, each with its source, and a check on whether the work fits.">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="js/page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+<main>
+  <h1>Time Left</h1>
+  <p>Hackathon deadlines in your own time (<span id="zone">your time zone</span>). Each one links to where it came from. Check there before you rely on it.</p>
+
+  <h2>My plan</h2>
+  <p id="empty">Nothing yet. Add a deadline below and see whether the work fits.</p>
+  <p id="verdict" role="status" hidden></p>
+  <ul id="plan"></ul>
+  <div class="fields">
+    <label>Hours I can work a day <input id="per-day" type="number" min="0.5" max="24" step="0.5" value="3"></label>
+  </div>
+
+  <h2>Deadlines</h2>
+  <div class="fields"><label>Hours of work it needs <input id="hours" type="number" min="1" max="500" value="20"></label></div>
+  <p id="message" role="alert"></p>
+  <ul id="deadlines"></ul>
+
+  <h2>Add your own</h2>
+  <form id="own" class="fields">
+    <label>What <input id="own-name" maxlength="80" required></label>
+    <label>Closes <input id="own-time" type="datetime-local" required></label>
+    <label>Hours of work <input id="own-hours" type="number" min="1" max="500" value="5" required></label>
+    <button>Add</button>
+  </form>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask about your time</h2>
+    <p>Ask what is left, or say what to add. It works on the same plan you see above.</p>
+    <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below, on your own key. Your plan stays in this browser otherwise.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

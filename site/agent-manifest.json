@@ -1,0 +1,79 @@
+{
+  "brand": "Time Left Assistant",
+  "networks": [
+    {
+      "name": "time_left",
+      "front_man": "deadline_guide",
+      "hocon": "./time_left.network.json",
+      "description": "Find out which hackathon deadlines are left, put them in a plan, and see whether the work fits.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which deadlines are left this month, in my time?",
+        "Add Future AGI Hacks to my plan. It needs 20 hours.",
+        "I can work 3 hours a day. Does my plan fit?",
+        "Can you submit my project for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "time_left",
+    "front_man": "deadline_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#8a2f1c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "time_left",
+        "front_man": "deadline_guide",
+        "aliases": [
+          "time_left",
+          "deadline_guide"
+        ],
+        "url": "time_left"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_deadlines",
+      "check_plan",
+      "add_to_plan",
+      "add_own_deadline",
+      "remove_from_plan"
+    ]
+  }
+}

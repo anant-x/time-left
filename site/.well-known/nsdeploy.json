@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "time_left",
+      "front_man": "deadline_guide",
+      "aliases": [
+        "time_left",
+        "deadline_guide"
+      ],
+      "url": "time_left"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
